@@ -46,7 +46,8 @@ async def main():
         "cogs.permission",
         "cogs.permission_sync",
         "cogs.role_message",
-        "cogs.status"
+        "cogs.status",
+        "cogs.honey"
     ]
 
     # 読み込み
