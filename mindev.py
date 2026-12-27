@@ -24,15 +24,18 @@ bot = commands.Bot(command_prefix=[], intents=intents)
 async def on_ready():
     print(f"Logged in as {bot.user.name} (ID: {bot.user.id})", flush=True)
 
-    guild = discord.Object(id=TEST_GUILD_ID)
-
     try:
-        bot.tree.copy_global_to(guild=guild)
-        synced = await bot.tree.sync(guild=guild)
+        # 全サーバーに登録
+        synced = await bot.tree.sync()
 
-        print(f"Synced {len(synced)} command(s) to guild {TEST_GUILD_ID}", flush=True)
+        print(f"Synced {len(synced)} global command(s)", flush=True)
         for command in synced:
             print(f"  /{command.name}", flush=True)
+
+        # 以前サーバー個別に登録した分を削除(二重表示の防止)
+        guild = discord.Object(id=TEST_GUILD_ID)
+        bot.tree.clear_commands(guild=guild)
+        await bot.tree.sync(guild=guild)
 
     except Exception as e:
         print(
